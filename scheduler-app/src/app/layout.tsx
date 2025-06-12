@@ -48,6 +48,12 @@ export default async function RootLayout({ // Make it async
               </Link>
               {user ? (
                 <>
+                  <Link href="/schedule" className="text-sm hover:text-gray-300">
+                    Schedule
+                  </Link>
+                  <Link href="/reports" className="text-sm hover:text-gray-300">
+                    Reports
+                  </Link>
                   <Link href="/dashboard" className="text-sm hover:text-gray-300">
                     Dashboard
                   </Link>
