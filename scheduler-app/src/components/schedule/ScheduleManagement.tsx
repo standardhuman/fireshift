@@ -9,7 +9,10 @@ import {
   ExclamationTriangleIcon,
   CheckCircleIcon,
   LockClosedIcon,
-  LockOpenIcon
+  LockOpenIcon,
+  SparklesIcon,
+  CogIcon,
+  ChartBarIcon
 } from '@heroicons/react/24/outline';
 import { ScheduleDisplayAssignment } from '@/types/schedule-display';
 import { Shift, ShiftLead } from '@/types/scheduling';
@@ -20,6 +23,8 @@ import {
   getShiftColor,
   getPositionColor 
 } from '@/lib/schedule-utils';
+import AutoSchedulingPanel from './AutoSchedulingPanel';
+import ScheduleMetrics from './ScheduleMetrics';
 
 interface AssignmentEditModal {
   isOpen: boolean;
@@ -37,6 +42,26 @@ export default function ScheduleManagement() {
   const [editModal, setEditModal] = useState<AssignmentEditModal>({ isOpen: false, mode: 'create' });
   const [selectedAssignments, setSelectedAssignments] = useState<Set<string>>(new Set());
   const [isScheduleLocked, setIsScheduleLocked] = useState(false);
+  
+  // Auto-scheduling state
+  const [showAutoScheduling, setShowAutoScheduling] = useState(false);
+  const [autoSchedulingEnabled, setAutoSchedulingEnabled] = useState(false);
+  const [generationInProgress, setGenerationInProgress] = useState(false);
+  const [lastGenerationResult, setLastGenerationResult] = useState<{
+    schedule?: {
+      assignments: Array<{ shiftId: string; leadId: string; confidence: number; }>;
+      fitness?: number;
+      metrics: {
+        coverageRate: number;
+        preferenceScore: number;
+        workloadBalance: number;
+        constraintViolations: number;
+      };
+    };
+    warnings?: string[];
+    executionTime?: number;
+  } | null>(null);
+  const [showMetrics, setShowMetrics] = useState(false);
 
   const scheduleService = new ScheduleDisplayService();
 
@@ -149,6 +174,115 @@ export default function ScheduleManagement() {
     return assignments.filter(a => a.shift_id === shiftId);
   };
 
+  // Auto-scheduling functions
+  const handleGenerateSchedule = async (options: {
+    algorithm?: string;
+    maxIterations?: number;
+    timeoutMs?: number;
+    dateRange?: { start: Date; end: Date; };
+    optimizationGoals?: Array<{ type: string; weight: number; }>;
+    constraints?: Array<{ type: string; value: number | string[]; }>;
+  }) => {
+    try {
+      setGenerationInProgress(true);
+      setError(null);
+
+      // Prepare the scheduling request
+      const response = await fetch('/api/schedule/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          request: {
+            shifts: shifts.map(shift => ({
+              id: shift.id,
+              teamId: 'default',
+              timeRange: {
+                start: new Date(shift.start_time),
+                end: new Date(shift.end_time)
+              },
+              requiredLeads: shift.positions_available,
+              priority: 3
+            })),
+            leads: leads.map(lead => ({
+              id: lead.id,
+              name: lead.name,
+              email: lead.email || `${lead.name.toLowerCase().replace(' ', '.')}@example.com`,
+              teamIds: ['default'],
+              experience: 5,
+              skills: [],
+              maxShiftsPerWeek: 20,
+              minRestHoursBetweenShifts: 8
+            })),
+            preferences: [],
+            availabilities: [],
+            startDate: options.dateRange?.start || new Date(),
+            endDate: options.dateRange?.end || new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
+          },
+          options: {
+            algorithm: options.algorithm || 'greedy',
+            maxIterations: options.maxIterations || 1000,
+            timeoutMs: options.timeoutMs || 30000
+          }
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setLastGenerationResult(result.data);
+        // You could automatically apply the schedule here if desired
+        // await applyGeneratedSchedule(result.data.schedule);
+      } else {
+        throw new Error(result.error || 'Schedule generation failed');
+      }
+
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to generate schedule');
+    } finally {
+      setGenerationInProgress(false);
+    }
+  };
+
+  const applyGeneratedSchedule = async (schedule: {
+    assignments?: Array<{ shiftId: string; leadId: string; }>;
+  }) => {
+    try {
+      setLoading(true);
+      
+      // Clear existing assignments if requested
+      if (selectedAssignments.size > 0) {
+        await Promise.all(
+          Array.from(selectedAssignments).map(id => scheduleService.deleteAssignment(id))
+        );
+      }
+
+      // Apply new assignments
+      if (schedule?.assignments) {
+        await Promise.all(
+          schedule.assignments.map((assignment: any) => {
+            return scheduleService.createAssignment({
+              shift_id: assignment.shiftId,
+              user_id: assignment.leadId,
+              position: 'Shift Lead A', // Default position
+              is_auto_generated: true
+            });
+          })
+        );
+      }
+
+      // Reload schedule data
+      await loadScheduleData();
+      setSelectedAssignments(new Set());
+      
+    } catch (err) {
+      setError('Failed to apply generated schedule: ' + (err instanceof Error ? err.message : 'Unknown error'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
   if (loading) {
     return (
       <div className="flex justify-center items-center h-64">
@@ -185,6 +319,27 @@ export default function ScheduleManagement() {
         </div>
         
         <div className="flex space-x-2">
+          <button
+            onClick={() => setShowMetrics(!showMetrics)}
+            className="inline-flex items-center px-3 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50"
+          >
+            <ChartBarIcon className="h-4 w-4 mr-2" />
+            Metrics
+          </button>
+          
+          <button
+            onClick={() => setShowAutoScheduling(!showAutoScheduling)}
+            disabled={isScheduleLocked}
+            className={`inline-flex items-center px-3 py-2 border rounded-md text-sm font-medium ${
+              autoSchedulingEnabled 
+                ? 'text-blue-700 bg-blue-50 border-blue-300 hover:bg-blue-100'
+                : 'text-gray-700 bg-white border-gray-300 hover:bg-gray-50'
+            } disabled:opacity-50 disabled:cursor-not-allowed`}
+          >
+            <SparklesIcon className="h-4 w-4 mr-2" />
+            Auto-Schedule
+          </button>
+          
           <button
             onClick={() => setIsScheduleLocked(!isScheduleLocked)}
             className={`inline-flex items-center px-3 py-2 border rounded-md text-sm font-medium ${
@@ -254,6 +409,43 @@ export default function ScheduleManagement() {
               </h3>
               <div className="mt-1 text-sm text-red-700">
                 Some shifts are not fully staffed. Review the coverage below.
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Auto-scheduling Panel */}
+      {showAutoScheduling && (
+        <AutoSchedulingPanel
+          isOpen={showAutoScheduling}
+          onClose={() => setShowAutoScheduling(false)}
+          onGenerate={handleGenerateSchedule}
+          onApply={applyGeneratedSchedule}
+          generationInProgress={generationInProgress}
+          lastResult={lastGenerationResult}
+        />
+      )}
+
+      {/* Schedule Metrics */}
+      {showMetrics && (
+        <ScheduleMetrics
+          assignments={assignments}
+          shifts={shifts}
+          leads={leads}
+          lastGenerationResult={lastGenerationResult}
+        />
+      )}
+
+      {/* Generation in Progress */}
+      {generationInProgress && (
+        <div className="bg-blue-50 border border-blue-200 rounded-md p-4">
+          <div className="flex items-center">
+            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-600 mr-3"></div>
+            <div>
+              <h3 className="text-sm font-medium text-blue-800">Generating Schedule</h3>
+              <div className="mt-1 text-sm text-blue-700">
+                Please wait while we optimize your schedule...
               </div>
             </div>
           </div>
@@ -343,15 +535,23 @@ export default function ScheduleManagement() {
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <span 
-                      className="inline-flex px-2 py-1 text-xs font-medium rounded-full"
-                      style={{ 
-                        backgroundColor: assignment.position ? `${getPositionColor(assignment.position)}20` : undefined,
-                        color: assignment.position ? getPositionColor(assignment.position) : undefined
-                      }}
-                    >
-                      {assignment.position || 'Unassigned'}
-                    </span>
+                    <div className="flex items-center space-x-2">
+                      <span 
+                        className="inline-flex px-2 py-1 text-xs font-medium rounded-full"
+                        style={{ 
+                          backgroundColor: assignment.position ? `${getPositionColor(assignment.position)}20` : undefined,
+                          color: assignment.position ? getPositionColor(assignment.position) : undefined
+                        }}
+                      >
+                        {assignment.position || 'Unassigned'}
+                      </span>
+                      {assignment.is_auto_generated && (
+                        <span className="inline-flex items-center px-2 py-1 text-xs font-medium bg-purple-100 text-purple-800 rounded-full">
+                          <SparklesIcon className="h-3 w-3 mr-1" />
+                          Auto
+                        </span>
+                      )}
+                    </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
                     <button

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { ChevronLeftIcon, ChevronRightIcon, PrinterIcon, DownloadIcon } from '@heroicons/react/24/outline';
+import { ChevronLeftIcon, ChevronRightIcon, PrinterIcon, DownloadIcon, SparklesIcon } from '@heroicons/react/24/outline';
 import { ScheduleDisplayAssignment, ScheduleFilters } from '@/types/schedule-display';
 import { ScheduleDisplayService } from '@/lib/schedule-display-service';
 import { 
@@ -171,9 +171,14 @@ export default function CalendarView({ initialFilters }: CalendarViewProps) {
                           backgroundColor: assignment.shift ? `${getShiftColor(assignment.shift.shift_type)}20` : undefined,
                           borderLeft: `3px solid ${assignment.shift ? getShiftColor(assignment.shift.shift_type) : '#gray'}`
                         }}
-                        title={`${assignment.shift?.shift_type} - ${assignment.lead?.name} (${assignment.position})`}
+                        title={`${assignment.shift?.shift_type} - ${assignment.lead?.name} (${assignment.position})${assignment.is_auto_generated ? ' - Auto-generated' : ''}`}
                       >
-                        <div className="font-medium">{assignment.shift?.shift_type}</div>
+                        <div className="flex items-center justify-between">
+                          <div className="font-medium">{assignment.shift?.shift_type}</div>
+                          {assignment.is_auto_generated && (
+                            <SparklesIcon className="h-3 w-3 text-purple-600" />
+                          )}
+                        </div>
                         <div className="text-gray-600">{assignment.lead?.name}</div>
                       </div>
                     ))}
@@ -244,8 +249,13 @@ export default function CalendarView({ initialFilters }: CalendarViewProps) {
                         borderLeftColor: assignment.shift ? getShiftColor(assignment.shift.shift_type) : 'gray'
                       }}
                     >
-                      <div className="font-medium text-gray-900">
-                        {assignment.shift?.shift_type}
+                      <div className="flex items-center justify-between">
+                        <div className="font-medium text-gray-900">
+                          {assignment.shift?.shift_type}
+                        </div>
+                        {assignment.is_auto_generated && (
+                          <SparklesIcon className="h-3 w-3 text-purple-600" />
+                        )}
                       </div>
                       <div className="text-gray-600">
                         {assignment.shift && formatTime(assignment.shift.start_time)} - {assignment.shift && formatTime(assignment.shift.end_time)}
@@ -325,8 +335,13 @@ export default function CalendarView({ initialFilters }: CalendarViewProps) {
                         key={assignment.id}
                         className="border rounded-lg p-4 hover:shadow-md transition-shadow"
                       >
-                        <div className="font-medium text-gray-900">
-                          {assignment.lead?.name}
+                        <div className="flex items-center justify-between">
+                          <div className="font-medium text-gray-900">
+                            {assignment.lead?.name}
+                          </div>
+                          {assignment.is_auto_generated && (
+                            <SparklesIcon className="h-4 w-4 text-purple-600" title="Auto-generated" />
+                          )}
                         </div>
                         <div className="text-sm text-gray-600">
                           {assignment.position}
@@ -439,7 +454,7 @@ export default function CalendarView({ initialFilters }: CalendarViewProps) {
       {/* Summary Statistics */}
       <div className="bg-gray-50 rounded-lg p-4">
         <h3 className="text-sm font-medium text-gray-900 mb-2">Summary</h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
           <div className="text-center">
             <div className="text-2xl font-bold text-blue-600">
               {filteredAssignments.length}
@@ -463,6 +478,13 @@ export default function CalendarView({ initialFilters }: CalendarViewProps) {
               {new Set(filteredAssignments.map(a => a.shift?.shift_type)).size}
             </div>
             <div className="text-sm text-gray-600">Shift Types</div>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl font-bold text-indigo-600 flex items-center justify-center">
+              <SparklesIcon className="h-6 w-6 mr-1" />
+              {filteredAssignments.filter(a => a.is_auto_generated).length}
+            </div>
+            <div className="text-sm text-gray-600">Auto-generated</div>
           </div>
         </div>
       </div>

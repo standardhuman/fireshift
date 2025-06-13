@@ -8,7 +8,8 @@ import {
   XMarkIcon,
   CheckIcon,
   DocumentArrowDownIcon,
-  PrinterIcon
+  PrinterIcon,
+  SparklesIcon
 } from '@heroicons/react/24/outline';
 import { ScheduleDisplayAssignment, ScheduleFilters } from '@/types/schedule-display';
 import { ScheduleDisplayService } from '@/lib/schedule-display-service';
@@ -495,15 +496,23 @@ export default function ListView({ initialFilters }: ListViewProps) {
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <span 
-                      className="inline-flex px-2 py-1 text-xs font-medium rounded-full"
-                      style={{ 
-                        backgroundColor: assignment.position ? `${getPositionColor(assignment.position)}20` : undefined,
-                        color: assignment.position ? getPositionColor(assignment.position) : undefined
-                      }}
-                    >
-                      {assignment.position || 'Unassigned'}
-                    </span>
+                    <div className="flex items-center space-x-2">
+                      <span 
+                        className="inline-flex px-2 py-1 text-xs font-medium rounded-full"
+                        style={{ 
+                          backgroundColor: assignment.position ? `${getPositionColor(assignment.position)}20` : undefined,
+                          color: assignment.position ? getPositionColor(assignment.position) : undefined
+                        }}
+                      >
+                        {assignment.position || 'Unassigned'}
+                      </span>
+                      {assignment.is_auto_generated && (
+                        <span className="inline-flex items-center px-2 py-1 text-xs font-medium bg-purple-100 text-purple-800 rounded-full">
+                          <SparklesIcon className="h-3 w-3 mr-1" />
+                          Auto
+                        </span>
+                      )}
+                    </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                     {assignment.shift && (
