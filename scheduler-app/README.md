@@ -1,36 +1,171 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FireShift - Modern Shift Scheduling for Fire Departments
 
-## Getting Started
+![Version](https://img.shields.io/badge/version-0.1.0-orange.svg)
+![Next.js](https://img.shields.io/badge/Next.js-15.3.3-black.svg)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
 
-First, run the development server:
+FireShift is a modern, web-based shift scheduling application designed specifically for fire departments. Built with the latest web technologies, it provides an intuitive interface for managing shifts, preferences, and schedules with a beautiful fire-themed design.
 
+## Features
+
+### Core Functionality
+- **User Authentication**: Secure login/registration with JWT-based sessions
+- **Shift Management**: View and manage different shift types (Grave, Morning, Noon, Swing)
+- **Preference System**: Submit shift preferences and availability
+- **Schedule Views**: Multiple viewing options (Calendar, List, Coverage, Personal)
+- **Admin Dashboard**: User management and system administration
+- **Reporting & Analytics**: Comprehensive insights into scheduling patterns
+
+### Technical Highlights
+- **Modern Stack**: Next.js 15, React 19, TypeScript
+- **Beautiful UI**: Fire-themed design with glass morphism effects
+- **Database**: SQLite with Prisma ORM for type-safe database access
+- **Authentication**: Custom JWT implementation with secure HTTP-only cookies
+- **Responsive**: Mobile-friendly design that works on all devices
+- **Performance**: Optimized with React Server Components
+
+## Quick Start
+
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd fireShift/scheduler-app
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Set up the database:
+```bash
+npx prisma generate
+npx prisma db push
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Seed the database with test data:
+```bash
+node prisma/seed.ts
+```
 
-## Learn More
+5. Create an admin user:
+```bash
+node create-admin.js
+```
 
-To learn more about Next.js, take a look at the following resources:
+6. Start the development server:
+```bash
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Visit `http://localhost:3000` to see the application.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Test Credentials
 
-## Deploy on Vercel
+**Admin User:**
+- Email: `admin@fireshift.app`
+- Password: `admin123`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Regular Users:**
+- Register with any email address
+- Minimum 6 character password
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Structure
+
+```
+scheduler-app/
+├── src/
+│   ├── app/              # Next.js app directory
+│   │   ├── api/          # API routes
+│   │   ├── (pages)/      # Page components
+│   │   └── app.css       # Global styles
+│   ├── components/       # Reusable components
+│   ├── lib/              # Utilities and services
+│   └── contexts/         # React contexts
+├── prisma/
+│   ├── schema.prisma     # Database schema
+│   └── seed.ts           # Database seeding
+├── public/               # Static assets
+└── package.json          # Dependencies
+```
+
+## Available Scripts
+
+```bash
+npm run dev          # Start development server
+npm run build        # Build for production
+npm run start        # Start production server
+npx prisma studio    # Open database GUI
+```
+
+## Key Technologies
+
+- **Framework**: [Next.js 15](https://nextjs.org/) with App Router
+- **UI**: [React 19](https://react.dev/) with TypeScript
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) + Custom CSS
+- **Database**: [SQLite](https://www.sqlite.org/) + [Prisma ORM](https://www.prisma.io/)
+- **Authentication**: Custom JWT with bcrypt
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+
+## Development Workflow
+
+### Creating a New Feature
+
+1. Create a feature branch:
+```bash
+git checkout -b feature/your-feature-name
+```
+
+2. Make your changes and commit:
+```bash
+git add .
+git commit -m "feat: Add your feature"
+```
+
+3. Push and create a pull request:
+```bash
+git push origin feature/your-feature-name
+```
+
+### Database Changes
+
+1. Modify `prisma/schema.prisma`
+2. Apply changes:
+```bash
+npx prisma db push
+npx prisma generate
+```
+
+## Documentation
+
+- [Project Status](PROJECT_STATUS.md) - Current state and roadmap
+- [Quick Reference](QUICK_REFERENCE.md) - Common commands and tips
+- [Git Workflow](GIT_WORKFLOW.md) - Version control guidelines
+
+## Contributing
+
+1. Fork the repository
+2. Create your feature branch
+3. Commit your changes
+4. Push to the branch
+5. Open a pull request
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## Support
+
+For issues and feature requests, please use the GitHub issue tracker.
+
+---
+
+Built with ❤️ and 🔥 by the FireShift team
