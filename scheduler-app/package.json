@@ -9,7 +9,19 @@
     "lint": "next lint",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "test": "npm run test:unit && npm run test:integration && npm run test:e2e",
+    "test:unit": "echo 'Unit tests not yet configured'",
+    "test:integration": "echo 'Integration tests not yet configured'",
+    "test:e2e": "node tests/e2e/test-suite-complete.js",
+    "test:e2e:docker": "docker-compose --profile test up test",
+    "test:e2e:watch": "nodemon --watch tests/e2e --exec 'npm run test:e2e'",
+    "test:auth": "node tests/e2e/test-auth.js",
+    "test:admin": "node tests/e2e/admin/test-admin-suite.js",
+    "docker:dev": "docker-compose up",
+    "docker:build": "docker-compose build",
+    "docker:test": "docker-compose --profile test run test",
+    "docker:prod": "docker-compose -f docker-compose.prod.yml up"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

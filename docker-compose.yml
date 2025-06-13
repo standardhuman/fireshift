@@ -1,0 +1,97 @@
+services:
+  # Next.js Application
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./scheduler-app:/app
+      - /app/node_modules
+      - /app/.next
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=file:/app/data/fireshift.db
+      - NEXTAUTH_URL=http://localhost:3000
+      - NEXTAUTH_SECRET=your-development-secret-change-in-production
+    depends_on:
+      - postgres
+    networks:
+      - fireshift-network
+    command: sh -c "npx prisma generate && npx prisma db push && npm run dev"
+
+  # PostgreSQL Database (for future migration or testing)
+  postgres:
+    image: postgres:15-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=fireshift
+      - POSTGRES_PASSWORD=fireshift_dev
+      - POSTGRES_DB=fireshift_dev
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fireshift -d fireshift_dev"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - fireshift-network
+
+  # Test Runner Service
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: test
+    volumes:
+      - ./scheduler-app:/app
+      - /app/node_modules
+      - ./test-results:/app/test-results
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=test
+      - DATABASE_URL=file:/app/data/fireshift-test.db
+      - NEXTAUTH_URL=http://app:3000
+      - NEXTAUTH_SECRET=test-secret
+      - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
+      - HEADLESS=true
+    depends_on:
+      - app
+    networks:
+      - fireshift-network
+    profiles:
+      - test
+    command: sh -c "npx prisma generate && npx prisma db push && npm run test:e2e"
+
+  # Prisma Studio (Database GUI)
+  prisma-studio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev
+    ports:
+      - "5555:5555"
+    volumes:
+      - ./scheduler-app:/app
+      - ./data:/app/data
+    environment:
+      - DATABASE_URL=file:/app/data/fireshift.db
+    networks:
+      - fireshift-network
+    profiles:
+      - tools
+    command: npx prisma studio
+
+volumes:
+  postgres_data:
+  node_modules:
+
+networks:
+  fireshift-network:
+    driver: bridge

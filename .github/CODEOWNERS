@@ -1,0 +1,85 @@
+# CODEOWNERS file for FireShift
+# This file defines who reviews PRs for different parts of the codebase
+# Each line is a file pattern followed by one or more owners
+
+# Default owners for everything in the repo
+* @fireshift-team
+
+# Documentation
+*.md @fireshift-team @documentation-team
+/docs/ @documentation-team
+
+# Docker and Infrastructure
+Dockerfile @devops-team @agent-1
+docker-compose*.yml @devops-team @agent-1
+.github/workflows/ @devops-team
+*.dockerfile @devops-team
+
+# Database and Models
+/scheduler-app/prisma/ @backend-team @database-team
+/migrations/ @database-team
+
+# API Routes
+/scheduler-app/app/api/ @backend-team
+/scheduler-app/app/api/auth/ @security-team @agent-2
+/scheduler-app/app/api/preferences/ @agent-3
+/scheduler-app/app/api/analytics/ @agent-6
+
+# Frontend Components
+/scheduler-app/components/ @frontend-team
+/scheduler-app/components/admin/ @agent-2
+/scheduler-app/components/schedule/ @agent-5
+/scheduler-app/components/reports/ @agent-6
+
+# Core Application Logic
+/scheduler-app/lib/scheduling/ @agent-4
+/scheduler-app/lib/auth/ @security-team @agent-2
+
+# Testing
+/scheduler-app/tests/ @qa-team
+/scheduler-app/tests/e2e/ @qa-team @frontend-team
+/scheduler-app/tests/integration/ @qa-team @backend-team
+*.test.js @qa-team
+*.spec.js @qa-team
+
+# Configuration Files
+package.json @lead-developers
+package-lock.json @lead-developers
+tsconfig.json @lead-developers
+.eslintrc* @lead-developers
+.prettierrc* @lead-developers
+
+# Security-sensitive files
+.env* @security-team @lead-developers
+*secret* @security-team
+*token* @security-team
+/scheduler-app/lib/auth/ @security-team
+
+# CI/CD
+.github/workflows/ @devops-team @lead-developers
+.github/dependabot.yml @security-team @devops-team
+
+# Agent-specific ownership
+# Agent 1 - DevOps/Docker
+/docker/ @agent-1
+/infrastructure/ @agent-1
+
+# Agent 2 - Admin Interface
+/scheduler-app/app/admin/ @agent-2
+/scheduler-app/components/admin/ @agent-2
+
+# Agent 3 - Preference System  
+/scheduler-app/app/preferences/ @agent-3
+/scheduler-app/lib/preferences/ @agent-3
+
+# Agent 4 - Scheduling Algorithm
+/scheduler-app/lib/scheduling/ @agent-4
+/scheduler-app/app/api/schedule/ @agent-4
+
+# Agent 5 - Schedule Display
+/scheduler-app/app/schedule/ @agent-5
+/scheduler-app/components/schedule/ @agent-5
+
+# Agent 6 - Reporting & Analytics
+/scheduler-app/app/reports/ @agent-6
+/scheduler-app/lib/analytics/ @agent-6
