@@ -1,0 +1,149 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id          String          @id @default(uuid())
+  email       String          @unique
+  name        String?
+  password    String?         // Hashed password for authentication
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  userProfile UserProfile?
+  shiftLead   ShiftLead?
+  preferences Preference[]
+  assignments Schedule[]
+  auditLogs   AdminAuditLog[]
+  sessions    Session[]      // User sessions for auth
+}
+
+model UserProfile {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id])
+  isAdmin   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ShiftLead {
+  id             String       @id @default(uuid())
+  userId         String       @unique
+  user           User         @relation(fields: [userId], references: [id])
+  name           String
+  email          String
+  phone          String?
+  requiredShifts Int
+  isActive       Boolean      @default(true)
+  notes          String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  preferences    Preference[]
+  schedules      Schedule[]
+}
+
+model Shift {
+  id                String       @id @default(uuid())
+  startTime         DateTime
+  endTime           DateTime
+  shiftType         ShiftType
+  positionsRequired Int          @default(2)
+  isActive          Boolean      @default(true)
+  notes             String?
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+  preferences       Preference[]
+  schedules         Schedule[]
+}
+
+model Preference {
+  id              String          @id @default(uuid())
+  leadId          String
+  lead            ShiftLead       @relation(fields: [leadId], references: [id])
+  shiftId         String
+  shift           Shift           @relation(fields: [shiftId], references: [id])
+  preferenceLevel PreferenceLevel
+  isSubmitted     Boolean         @default(false)
+  submittedAt     DateTime?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  User            User?           @relation(fields: [userId], references: [id])
+  userId          String?
+
+  @@unique([leadId, shiftId])
+}
+
+model Schedule {
+  id        String    @id @default(uuid())
+  shiftId   String
+  shift     Shift     @relation(fields: [shiftId], references: [id])
+  leadId    String
+  lead      ShiftLead @relation(fields: [leadId], references: [id])
+  userId    String
+  user      User      @relation(fields: [userId], references: [id])
+  position  Int
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@unique([shiftId, leadId])
+  @@unique([shiftId, position])
+}
+
+model AdminAuditLog {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  action     String
+  entityType String?
+  entityId   String?
+  metadata   String?
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+}
+
+model PreferenceSubmission {
+  id                String   @id @default(uuid())
+  leadId            String
+  periodStart       DateTime
+  periodEnd         DateTime
+  submittedAt       DateTime
+  totalShifts       Int
+  preferredCount    Int
+  neutralCount      Int
+  notPreferredCount Int
+  notAvailableCount Int
+  createdAt         DateTime @default(now())
+}
+
+enum ShiftType {
+  GRAVE
+  MORNING
+  NOON
+  SWING
+}
+
+enum PreferenceLevel {
+  PREFERRED
+  NEUTRAL
+  NOT_PREFERRED
+  NOT_AVAILABLE
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
