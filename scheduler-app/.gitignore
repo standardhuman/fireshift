@@ -39,3 +39,20 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Database
+prisma/dev.db
+prisma/dev.db-journal
+
+# Test artifacts
+test-results/
+ui-analysis/
+screenshots/
+
+# Temporary test files
+test-*.js
+!test-auth-simple.js
+
+# IDE
+.vscode/
+.idea/
