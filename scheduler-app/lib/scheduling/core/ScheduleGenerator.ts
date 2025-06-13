@@ -248,7 +248,7 @@ export class ScheduleGenerator {
    * Calculate metrics for a schedule
    */
   static calculateMetrics(
-    assignments: any[],
+    assignments: ScheduleAssignment[],
     context: SchedulingContext
   ): ScheduleMetrics {
     // Coverage rate

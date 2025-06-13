@@ -158,7 +158,8 @@ export class FairnessConstraint extends Constraint {
 
   private validateShiftCountFairness(
     metrics: FairnessMetrics,
-    context: SchedulingContext
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    _context: SchedulingContext
   ): ConstraintViolation[] {
     const violations: ConstraintViolation[] = [];
 
@@ -198,7 +199,8 @@ export class FairnessConstraint extends Constraint {
 
   private validateHoursFairness(
     metrics: FairnessMetrics,
-    context: SchedulingContext
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    _context: SchedulingContext
   ): ConstraintViolation[] {
     const violations: ConstraintViolation[] = [];
 
@@ -224,7 +226,8 @@ export class FairnessConstraint extends Constraint {
 
   private validatePreferenceFairness(
     metrics: FairnessMetrics,
-    context: SchedulingContext
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    _context: SchedulingContext
   ): ConstraintViolation[] {
     const violations: ConstraintViolation[] = [];
 
@@ -271,7 +274,8 @@ export class FairnessConstraint extends Constraint {
 
   private validateShiftTypeFairness(
     metrics: FairnessMetrics,
-    context: SchedulingContext
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    _context: SchedulingContext
   ): ConstraintViolation[] {
     const violations: ConstraintViolation[] = [];
 
@@ -307,7 +311,8 @@ export class FairnessConstraint extends Constraint {
 
   private validateMinimumShifts(
     metrics: FairnessMetrics,
-    context: SchedulingContext
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    _context: SchedulingContext
   ): ConstraintViolation[] {
     const violations: ConstraintViolation[] = [];
 

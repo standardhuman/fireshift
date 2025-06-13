@@ -241,7 +241,7 @@ export class GreedyScheduler {
   /**
    * Calculate overall fitness score
    */
-  private calculateFitness(metrics: any): number {
+  private calculateFitness(metrics: { coverageRate: number; preferenceScore: number; workloadBalance: number; constraintViolations: number; }): number {
     // Weighted combination of metrics
     const weights = {
       coverage: 0.4,

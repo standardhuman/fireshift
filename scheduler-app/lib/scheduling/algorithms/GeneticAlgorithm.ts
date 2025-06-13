@@ -415,7 +415,7 @@ export class GeneticAlgorithm {
   /**
    * Calculate fitness score for a schedule
    */
-  private calculateFitness(assignments: ScheduleAssignment[], metrics: any): number {
+  private calculateFitness(assignments: ScheduleAssignment[], metrics: { coverageRate: number; preferenceScore: number; workloadBalance: number; constraintViolations: number; }): number {
     // Base fitness from metrics
     let fitness = 0;
 

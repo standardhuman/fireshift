@@ -292,7 +292,8 @@ export class ConstraintValidator {
 
   private generateSuggestions(
     violations: ConstraintViolation[],
-    constraintResults: Map<string, ConstraintValidationResult>
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    _constraintResults: Map<string, ConstraintValidationResult>
   ): string[] {
     const suggestions = new Set<string>();
 

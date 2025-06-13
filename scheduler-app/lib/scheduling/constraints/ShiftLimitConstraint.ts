@@ -162,7 +162,8 @@ export class ShiftLimitConstraint extends Constraint {
     leadId: LeadID,
     workload: LeadWorkload,
     lead: { name: string; maxShiftsPerWeek: number },
-    context: SchedulingContext
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    _context: SchedulingContext
   ): ConstraintViolation[] {
     const violations: ConstraintViolation[] = [];
 
@@ -196,7 +197,8 @@ export class ShiftLimitConstraint extends Constraint {
     leadId: LeadID,
     workload: LeadWorkload,
     lead: { name: string; minRestHoursBetweenShifts: number },
-    context: SchedulingContext
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    _context: SchedulingContext
   ): ConstraintViolation[] {
     const violations: ConstraintViolation[] = [];
 
@@ -299,7 +301,8 @@ export class ShiftLimitConstraint extends Constraint {
     leadId: LeadID,
     workload: LeadWorkload,
     lead: { name: string; maxShiftsPerWeek: number },
-    context: SchedulingContext
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    _context: SchedulingContext
   ): ConstraintViolation[] {
     const violations: ConstraintViolation[] = [];
 

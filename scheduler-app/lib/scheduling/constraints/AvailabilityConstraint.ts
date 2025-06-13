@@ -125,7 +125,8 @@ export class AvailabilityConstraint extends Constraint {
     context: SchedulingContext
   ): ConstraintViolation[] {
     const violations: ConstraintViolation[] = [];
-    const preference = context.leadPreferenceMap
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const _preference = context.leadPreferenceMap
       .get(leadId)
       ?.get(shiftId);
     
