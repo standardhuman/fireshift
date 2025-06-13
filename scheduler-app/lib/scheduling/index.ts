@@ -24,3 +24,7 @@ export { CoverageConstraint } from './constraints/CoverageConstraint';
 export { AvailabilityConstraint } from './constraints/AvailabilityConstraint';
 export { ShiftLimitConstraint } from './constraints/ShiftLimitConstraint';
 export { FairnessConstraint } from './constraints/FairnessConstraint';
+
+// API Services
+export { SchedulingService } from './api/SchedulingService';
+export * from './api/validation';
