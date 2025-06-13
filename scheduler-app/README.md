@@ -14,8 +14,10 @@ FireShift is a modern, web-based shift scheduling application designed specifica
 - **Shift Management**: View and manage different shift types (Grave, Morning, Noon, Swing)
 - **Preference System**: Submit shift preferences and availability
 - **Schedule Views**: Multiple viewing options (Calendar, List, Coverage, Personal)
+- **Automated Scheduling**: AI-powered schedule generation with multiple algorithms
 - **Admin Dashboard**: User management and system administration
 - **Reporting & Analytics**: Comprehensive insights into scheduling patterns
+- **Schedule Management**: Manual adjustments with auto-scheduling capabilities
 
 ### Technical Highlights
 - **Modern Stack**: Next.js 15, React 19, TypeScript
@@ -24,6 +26,9 @@ FireShift is a modern, web-based shift scheduling application designed specifica
 - **Authentication**: Custom JWT implementation with secure HTTP-only cookies
 - **Responsive**: Mobile-friendly design that works on all devices
 - **Performance**: Optimized with React Server Components
+- **Scheduling Engine**: Advanced algorithms (Greedy, Genetic, Hybrid) for optimal scheduling
+- **Constraint System**: Flexible validation for coverage, availability, fairness, and limits
+- **Real-time Metrics**: Schedule quality scoring and improvement suggestions
 
 ## Quick Start
 
@@ -83,16 +88,23 @@ Visit `http://localhost:3000` to see the application.
 scheduler-app/
 ├── src/
 │   ├── app/              # Next.js app directory
-│   │   ├── api/          # API routes
+│   │   ├── api/          # API routes (including scheduling endpoints)
 │   │   ├── (pages)/      # Page components
 │   │   └── app.css       # Global styles
 │   ├── components/       # Reusable components
+│   │   └── schedule/     # Scheduling UI components
 │   ├── lib/              # Utilities and services
 │   └── contexts/         # React contexts
+├── lib/
+│   └── scheduling/       # Core scheduling engine
+│       ├── algorithms/   # Scheduling algorithms
+│       ├── constraints/  # Constraint validation
+│       └── core/         # Core scheduling logic
 ├── prisma/
 │   ├── schema.prisma     # Database schema
 │   └── seed.ts           # Database seeding
 ├── public/               # Static assets
+├── tests/                # Comprehensive test suite
 └── package.json          # Dependencies
 ```
 
@@ -102,6 +114,11 @@ scheduler-app/
 npm run dev          # Start development server
 npm run build        # Build for production
 npm run start        # Start production server
+npm test             # Run all tests
+npm run test:unit    # Run unit tests
+npm run test:e2e     # Run E2E tests
+npm run lint         # Run ESLint
+npm run typecheck    # Run TypeScript checks
 npx prisma studio    # Open database GUI
 ```
 
@@ -149,6 +166,9 @@ npx prisma generate
 - [Project Status](PROJECT_STATUS.md) - Current state and roadmap
 - [Quick Reference](QUICK_REFERENCE.md) - Common commands and tips
 - [Git Workflow](GIT_WORKFLOW.md) - Version control guidelines
+- [API Contracts](API_CONTRACTS.md) - API endpoint documentation
+- [Scheduling System](SCHEDULING_IMPLEMENTATION_COMPLETE.md) - Automated scheduling details
+- [Docker Setup](DOCKER.md) - Containerization and deployment
 
 ## Contributing
 
