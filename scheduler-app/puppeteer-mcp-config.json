@@ -1,0 +1,9 @@
+{
+  "server": {
+    "name": "puppeteer-mcp",
+    "description": "Puppeteer Model Context Protocol server for browser automation",
+    "command": "npx",
+    "args": ["@modelcontextprotocol/server-puppeteer"],
+    "env": {}
+  }
+}
