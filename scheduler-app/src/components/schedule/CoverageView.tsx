@@ -46,12 +46,14 @@ export default function CoverageView() {
 
   useEffect(() => {
     loadCoverageData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     if (shifts.length > 0 && assignments.length >= 0) {
       calculateCoverage();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shifts, assignments]);
 
   const loadCoverageData = async () => {

@@ -59,7 +59,7 @@ export async function POST(request: Request) {
 
     // Create new preferences
     const createdPreferences = await prisma.preference.createMany({
-      data: preferences.map((pref: any) => ({
+      data: preferences.map((pref: { shiftId: string; preferenceLevel: number }) => ({
         userId: session.id,
         leadId: shiftLead.id,
         shiftId: pref.shiftId,

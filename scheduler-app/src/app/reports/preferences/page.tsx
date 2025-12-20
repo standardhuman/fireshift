@@ -3,9 +3,9 @@
 import { useState, useEffect } from 'react';
 import { PreferenceAnalytics } from '@/types/analytics';
 import Link from 'next/link';
-import { 
-  BarChart, Bar, ScatterChart, Scatter, XAxis, YAxis, 
-  CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell
+import {
+  BarChart, Bar, ScatterChart, Scatter, XAxis, YAxis,
+  CartesianGrid, Tooltip, ResponsiveContainer, Cell
 } from 'recharts';
 
 export default function PreferenceReportPage() {
@@ -61,8 +61,8 @@ export default function PreferenceReportPage() {
 
   const { most_preferred, least_preferred, conflict_analysis, submission_patterns } = preferenceData;
 
-  // Prepare data for preference distribution chart
-  const preferenceDistribution = submission_patterns.map(pattern => ({
+  // Prepare data for preference distribution chart (available for future use)
+  const _preferenceDistribution = submission_patterns.map(pattern => ({
     lead: pattern.lead_name,
     preferred: pattern.preference_distribution.preferred,
     neutral: pattern.preference_distribution.neutral,
@@ -78,7 +78,8 @@ export default function PreferenceReportPage() {
     details: conflict.shift_details
   }));
 
-  const getPreferenceColor = (score: number) => {
+  // Color function available for future use
+  const _getPreferenceColor = (score: number) => {
     if (score > 10) return '#10B981';
     if (score > 0) return '#F59E0B';
     if (score > -10) return '#F97316';

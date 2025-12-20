@@ -25,12 +25,13 @@ export default function CalendarView({ initialFilters }: CalendarViewProps) {
   const [filteredAssignments, setFilteredAssignments] = useState<ScheduleDisplayAssignment[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [filters, setFilters] = useState<ScheduleFilters>(initialFilters || {});
+  const [filters] = useState<ScheduleFilters>(initialFilters || {});
 
   const scheduleService = new ScheduleDisplayService();
 
   useEffect(() => {
     loadScheduleData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentDate, viewType]);
 
   useEffect(() => {

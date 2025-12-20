@@ -3,8 +3,7 @@
 import { useEffect, useState } from 'react';
 import { format } from 'date-fns';
 import { motion } from 'framer-motion';
-import { Calendar, Clock, Users, Filter, ChevronDown } from 'lucide-react';
-import toast from 'react-hot-toast';
+import { Calendar, Clock, Users } from 'lucide-react';
 
 interface Shift {
   id: string;
@@ -37,7 +36,7 @@ export default function ShiftsPage() {
         id: `shift-${i}`,
         startTime: new Date(2025, 7, 17 + Math.floor(i / 4), (i % 4) * 6).toISOString(),
         endTime: new Date(2025, 7, 17 + Math.floor(i / 4), ((i % 4) + 1) * 6).toISOString(),
-        shiftType: ['GRAVE', 'MORNING', 'NOON', 'SWING'][i % 4] as any,
+        shiftType: ['GRAVE', 'MORNING', 'NOON', 'SWING'][i % 4] as Shift['shiftType'],
         positionsRequired: i % 4 === 0 ? 1 : 2,
         isActive: true,
       }));

@@ -67,7 +67,8 @@ export default function LeadsReportPage() {
     return 'text-yellow-600';
   };
 
-  const getSatisfactionBgColor = (score: number) => {
+  // getSatisfactionBgColor available for future use
+  const _getSatisfactionBgColor = (score: number) => {
     if (score > 0) return 'bg-green-100';
     if (score < 0) return 'bg-red-100';
     return 'bg-yellow-100';

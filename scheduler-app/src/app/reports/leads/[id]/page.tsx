@@ -4,9 +4,9 @@ import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { LeadAnalytics } from '@/types/analytics';
 import Link from 'next/link';
-import { 
-  BarChart, Bar, LineChart, Line, PieChart, Pie, Cell,
-  XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer
+import {
+  BarChart, Bar, PieChart, Pie, Cell,
+  XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer
 } from 'recharts';
 
 export default function LeadDetailPage() {
@@ -19,6 +19,7 @@ export default function LeadDetailPage() {
     if (leadId) {
       fetchLeadAnalytics();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [leadId]);
 
   const fetchLeadAnalytics = async () => {

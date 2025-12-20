@@ -180,7 +180,7 @@ export default function HomePage() {
               Ready to transform your scheduling?
             </h2>
             <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
-              Join thousands of teams who've already made the switch to smarter scheduling.
+              Join thousands of teams who&apos;ve already made the switch to smarter scheduling.
             </p>
             <Link
               href="/login"

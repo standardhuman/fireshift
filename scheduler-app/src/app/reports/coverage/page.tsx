@@ -2,11 +2,10 @@
 
 import { useState, useEffect } from 'react';
 import { CoverageAnalytics } from '@/types/analytics';
-import { ShiftCoverageStats } from '@/types/scheduling';
 import Link from 'next/link';
-import { 
-  BarChart, Bar, LineChart, Line, XAxis, YAxis, 
-  CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell
+import {
+  BarChart, Bar, LineChart, Line, XAxis, YAxis,
+  CartesianGrid, Tooltip, Legend, ResponsiveContainer
 } from 'recharts';
 
 export default function CoverageReportPage() {
@@ -162,9 +161,9 @@ export default function CoverageReportPage() {
               tickFormatter={(hour) => `${hour}:00`}
             />
             <YAxis />
-            <Tooltip 
+            <Tooltip
               labelFormatter={(hour) => `${hour}:00`}
-              formatter={(value: any) => `${value.toFixed(1)}%`}
+              formatter={(value: number) => `${value.toFixed(1)}%`}
             />
             <Line 
               type="monotone" 

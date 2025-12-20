@@ -1,17 +1,14 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
+import {
   PlusIcon,
   PencilIcon,
   TrashIcon,
-  ArrowPathIcon,
   ExclamationTriangleIcon,
-  CheckCircleIcon,
   LockClosedIcon,
   LockOpenIcon,
   SparklesIcon,
-  CogIcon,
   ChartBarIcon
 } from '@heroicons/react/24/outline';
 import { ScheduleDisplayAssignment } from '@/types/schedule-display';
@@ -45,7 +42,7 @@ export default function ScheduleManagement() {
   
   // Auto-scheduling state
   const [showAutoScheduling, setShowAutoScheduling] = useState(false);
-  const [autoSchedulingEnabled, setAutoSchedulingEnabled] = useState(false);
+  const [autoSchedulingEnabled] = useState(false);
   const [generationInProgress, setGenerationInProgress] = useState(false);
   const [lastGenerationResult, setLastGenerationResult] = useState<{
     schedule?: {
@@ -67,6 +64,7 @@ export default function ScheduleManagement() {
 
   useEffect(() => {
     loadScheduleData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const loadScheduleData = async () => {

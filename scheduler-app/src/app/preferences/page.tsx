@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calendar, Clock, Heart, X, Save, Info, ChevronDown } from 'lucide-react';
+import { Calendar, Heart, X, Save, Info } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { format, addDays, startOfWeek } from 'date-fns';
 
@@ -39,8 +39,8 @@ export default function PreferencesPage() {
       if (existing >= 0) {
         return prev.filter((_, i) => i !== existing);
       }
-      return [...prev.filter(p => p.date !== date || p.shiftType !== shiftType), 
-              { date, shiftType: shiftType as any, priority: priority as any }];
+      return [...prev.filter(p => p.date !== date || p.shiftType !== shiftType),
+              { date, shiftType: shiftType as ShiftPreference['shiftType'], priority: priority as ShiftPreference['priority'] }];
     });
   };
 

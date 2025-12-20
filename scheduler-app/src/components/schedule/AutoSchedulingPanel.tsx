@@ -8,7 +8,6 @@ import {
   ExclamationTriangleIcon,
   InformationCircleIcon,
   ChartBarIcon,
-  ClockIcon,
   CogIcon
 } from '@heroicons/react/24/outline';
 

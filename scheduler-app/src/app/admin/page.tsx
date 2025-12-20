@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Users, Calendar, Settings, Shield, Plus, Search, 
-  Edit2, Trash2, ChevronDown, Activity, Clock, AlertCircle 
+import {
+  Users, Calendar, Settings, Shield, Plus, Search,
+  Edit2, Trash2, Activity, Clock, AlertCircle
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -42,7 +42,8 @@ export default function AdminPage() {
     lead.email.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const handleDeleteLead = (id: string) => {
+  const handleDeleteLead = (_id: string) => {
+    // TODO: Implement actual delete functionality
     toast.success('Shift lead removed successfully');
   };
 

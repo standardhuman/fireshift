@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { BarChart3, TrendingUp, Users, Calendar, Download, Filter, PieChart, Activity } from 'lucide-react';
+import { BarChart3, TrendingUp, Users, Calendar, Download, PieChart, Activity } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function ReportsPage() {
@@ -24,7 +24,8 @@ export default function ReportsPage() {
     { shift: 'Swing', required: 30, filled: 27, percentage: 90 },
   ];
 
-  const trendData = [
+  // Trend data for future chart implementation
+  const _trendData = [
     { month: 'Jan', satisfaction: 85, coverage: 92, participation: 88 },
     { month: 'Feb', satisfaction: 87, coverage: 94, participation: 90 },
     { month: 'Mar', satisfaction: 89, coverage: 91, participation: 92 },

@@ -1,12 +1,11 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
-  ChevronUpIcon, 
-  ChevronDownIcon, 
+import {
+  ChevronUpIcon,
+  ChevronDownIcon,
   FunnelIcon,
   XMarkIcon,
-  CheckIcon,
   DocumentArrowDownIcon,
   PrinterIcon,
   SparklesIcon
@@ -58,6 +57,7 @@ export default function ListView({ initialFilters }: ListViewProps) {
 
   useEffect(() => {
     loadScheduleData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {

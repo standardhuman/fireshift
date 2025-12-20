@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, Users, Download, Filter, Grid, List, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Calendar, Users, Download, Grid, List, ChevronLeft, ChevronRight } from 'lucide-react';
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, getDay, addMonths, subMonths } from 'date-fns';
 import toast from 'react-hot-toast';
 
@@ -23,7 +23,7 @@ export default function SchedulePage() {
   const scheduledShifts: ScheduledShift[] = Array.from({ length: 60 }, (_, i) => ({
     id: `scheduled-${i}`,
     date: new Date(2025, new Date().getMonth(), (i % 28) + 1).toISOString().split('T')[0],
-    shiftType: ['GRAVE', 'MORNING', 'NOON', 'SWING'][i % 4] as any,
+    shiftType: ['GRAVE', 'MORNING', 'NOON', 'SWING'][i % 4] as ScheduledShift['shiftType'],
     assignedLeads: [`Lead ${i * 2 + 1}`, `Lead ${i * 2 + 2}`],
   }));
 
